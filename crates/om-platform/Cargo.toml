@@ -1,0 +1,22 @@
+[package]
+name = "om-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+om-core.workspace = true
+directories.workspace = true
+trash.workspace = true
+thiserror.workspace = true
+
+# OS-specific dependencies for deeper native integrations in later phases
+[target.'cfg(target_os = "macos")'.dependencies]
+# Reserved for Phase 4 (e.g., objc2 / objc2-app-kit for Finder Quick Action)
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# Reserved for Phase 5 (e.g., windows-sys for Win32 long paths and Shell Context Menu)

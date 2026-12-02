@@ -1,0 +1,22 @@
+# Rust / Cargo
+/target
+Cargo.lock
+
+# macOS
+.DS_Store
+*.app
+*.dmg
+
+# Windows
+Thumbs.db
+*.exe
+*.msi
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local benchmarks / temp outputs
+criterion/

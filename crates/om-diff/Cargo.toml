@@ -1,0 +1,26 @@
+[package]
+name = "om-diff"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+om-core.workspace = true
+om-doc.workspace = true
+imara-diff.workspace = true
+unicode-segmentation.workspace = true
+lru.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+pretty_assertions.workspace = true
+
+[[bench]]
+name = "diff_bench"
+harness = false

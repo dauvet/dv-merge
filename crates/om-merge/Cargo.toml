@@ -1,0 +1,18 @@
+[package]
+name = "om-merge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+om-core.workspace = true
+om-doc.workspace = true
+om-diff.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true

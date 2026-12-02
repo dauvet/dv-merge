@@ -1,0 +1,30 @@
+[package]
+name = "om-fs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+om-core.workspace = true
+om-platform.workspace = true
+ignore.workspace = true
+rayon.workspace = true
+blake3.workspace = true
+globset.workspace = true
+regex.workspace = true
+crossbeam-channel.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+criterion.workspace = true
+pretty_assertions.workspace = true
+
+[[bench]]
+name = "folder_scan_bench"
+harness = false

@@ -1,0 +1,107 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/om-core",
+    "crates/om-doc",
+    "crates/om-diff",
+    "crates/om-merge",
+    "crates/om-fs",
+    "crates/om-syntax",
+    "crates/om-platform",
+    "crates/om-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["DVMerge Contributors"]
+repository = "https://github.com/your-org/DVMerge"
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "warn"
+dbg_macro = "warn"
+
+[workspace.dependencies]
+# --- Internal Workspace Crates ---
+om-core = { path = "crates/om-core" }
+om-doc = { path = "crates/om-doc" }
+om-diff = { path = "crates/om-diff" }
+om-merge = { path = "crates/om-merge" }
+om-fs = { path = "crates/om-fs" }
+om-syntax = { path = "crates/om-syntax" }
+om-platform = { path = "crates/om-platform" }
+
+# --- Core, Error & Serialization ---
+thiserror = "2.0"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# --- Concurrency & Data Structures ---
+rayon = "1.10"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+lru = "0.16"
+
+# --- Text, Encoding & High-Speed Diff ---
+ropey = "1.6"
+imara-diff = "0.2"
+encoding_rs = "0.8"
+memmap2 = "0.9"
+memchr = "2.7"
+unicode-segmentation = "1.12"
+
+# --- Filesystem & Filtering ---
+ignore = "0.4.35"
+blake3 = "1.8"
+globset = "0.4"
+regex = "1.11"
+tempfile = "3.14"
+
+# --- OS Integration & CLI ---
+directories = "6.0"
+trash = "5.2"
+clap = { version = "4.5", features = ["derive"] }
+
+# --- Syntax Highlighting (Tree-sitter 0.25 ecosystem) ---
+tree-sitter = "0.25"
+tree-sitter-highlight = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-javascript = "0.23"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-json = "0.24"
+
+# --- GUI Framework (Single unified dependency) ---
+gpui-kit = "0.11"
+
+# --- Dev & Benchmarks ---
+criterion = { version = "0.8", features = ["html_reports"] }
+pretty_assertions = "1.4"
+
+# --- Build Profiles (Fast dev iteration + Max release performance) ---
+[profile.dev]
+opt-level = 0
+debug = "line-tables-only"
+
+# Compile heavy dependencies with optimization even in dev mode so GUI stays 60+ FPS
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
